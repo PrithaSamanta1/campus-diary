@@ -2,13 +2,27 @@
    CAMPUS DIARY - DATA ENGINE & INITIAL MOCK DATA
    ========================================================================== */
 
+function hashPassword(password) {
+    const input = 'campus-diary-v1:' + String(password || '');
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < input.length; i++) {
+        const ch = input.charCodeAt(i);
+        h1 ^= ch;
+        h1 = Math.imul(h1, 0x01000193);
+        h2 ^= ch + (i << 3);
+        h2 = Math.imul(h2, 0x85ebca6b);
+    }
+    return 'cd_' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+
 const INITIAL_USERS = [
-    { id: 'usr-1', name: 'John Doe', email: 'student@demo.com', role: 'student', department: 'Computer Science', phone: '+91 98765 43210', status: 'Active', avatar: 'J' },
-    { id: 'usr-2', name: 'Sarah Lee', email: 'sarah@college.edu', role: 'student', department: 'Information Technology', phone: '+91 98765 43211', status: 'Active', avatar: 'S' },
-    { id: 'usr-3', name: 'Mike Chen', email: 'mike@college.edu', role: 'student', department: 'Computer Science', phone: '+91 98765 43212', status: 'Active', avatar: 'M' },
-    { id: 'usr-4', name: 'Dr. Priya Sharma', email: 'teacher@demo.com', role: 'teacher', department: 'Computer Science', phone: '+91 98765 43213', status: 'Active', avatar: 'P' },
-    { id: 'usr-5', name: 'Prof. Robert Vance', email: 'robert@college.edu', role: 'teacher', department: 'Electronics', phone: '+91 98765 43214', status: 'Active', avatar: 'R' },
-    { id: 'usr-6', name: 'System Administrator', email: 'admin@demo.com', role: 'admin', department: 'IT Administration', phone: '+91 98765 43215', status: 'Active', avatar: 'A' }
+    { id: 'usr-1', name: 'John Doe', email: 'student@demo.com', passwordHash: hashPassword('password123'), role: 'student', department: 'Computer Science', phone: '+91 98765 43210', status: 'Active', avatar: 'J' },
+    { id: 'usr-2', name: 'Sarah Lee', email: 'sarah@college.edu', passwordHash: hashPassword('password123'), role: 'student', department: 'Information Technology', phone: '+91 98765 43211', status: 'Active', avatar: 'S' },
+    { id: 'usr-3', name: 'Mike Chen', email: 'mike@college.edu', passwordHash: hashPassword('password123'), role: 'student', department: 'Computer Science', phone: '+91 98765 43212', status: 'Active', avatar: 'M' },
+    { id: 'usr-4', name: 'Dr. Priya Sharma', email: 'teacher@demo.com', passwordHash: hashPassword('password123'), role: 'teacher', department: 'Computer Science', phone: '+91 98765 43213', status: 'Active', avatar: 'P' },
+    { id: 'usr-5', name: 'Prof. Robert Vance', email: 'robert@college.edu', passwordHash: hashPassword('password123'), role: 'teacher', department: 'Electronics', phone: '+91 98765 43214', status: 'Active', avatar: 'R' },
+    { id: 'usr-6', name: 'System Administrator', email: 'admin@demo.com', passwordHash: hashPassword('password123'), role: 'admin', department: 'IT Administration', phone: '+91 98765 43215', status: 'Active', avatar: 'A' }
 ];
 
 const INITIAL_TASKS = [

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +9,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- Bootstrap 5.3.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -20,6 +23,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
     <div id="appDashboard">
@@ -52,10 +56,12 @@
                 </a>
 
                 <div class="menu-label">Management</div>
-                <a href="#" class="nav-item-link" data-page="students" onclick="app.navigateTo('students')" id="navStudents">
+                <a href="#" class="nav-item-link" data-page="students" onclick="app.navigateTo('students')"
+                    id="navStudents">
                     <i class="fas fa-users"></i> Student Directory
                 </a>
-                <a href="#" class="nav-item-link" data-page="assign-task" onclick="app.navigateTo('assign-task')" id="navAssignTask">
+                <a href="#" class="nav-item-link" data-page="assign-task" onclick="app.navigateTo('assign-task')"
+                    id="navAssignTask">
                     <i class="fas fa-plus-circle"></i> Assign Task
                 </a>
                 <a href="#" class="nav-item-link" data-page="users" onclick="app.navigateTo('users')" id="navUsers">
@@ -90,13 +96,15 @@
             <!-- Topbar Header -->
             <header class="topbar">
                 <div class="d-flex align-items-center gap-3">
-                    <button class="btn btn-light d-lg-none" onclick="document.getElementById('sidebar').classList.toggle('show'); document.getElementById('sidebarOverlay').classList.toggle('show');">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                    <div>
-                        <h4 class="mb-0 fw-bold" id="pageTitle">Dashboard Overview</h4>
-                        <small class="text-muted d-none d-md-block" id="pageSubtitle">Campus Diary Analytics &amp; Supervision</small>
-                    </div>
+                        <button class="btn btn-dark-surface d-lg-none"
+                            onclick="document.getElementById('sidebar').classList.toggle('show'); document.getElementById('sidebarOverlay').classList.toggle('show');">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <div>
+                            <h4 class="mb-0 fw-bold" id="pageTitle">Dashboard Overview</h4>
+                            <small class="text-muted d-none d-md-block" id="pageSubtitle">Campus Diary Analytics &amp;
+                                Supervision</small>
+                        </div>
                 </div>
 
                 <div class="d-flex align-items-center gap-3">
@@ -108,17 +116,24 @@
 
                     <!-- Notifications Dropdown -->
                     <div class="dropdown">
-                        <button class="btn btn-light rounded-circle position-relative" data-bs-toggle="dropdown">
-                            <i class="fas fa-bell"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-light rounded-circle"></span>
-                        </button>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-md" style="width: 300px;">
-                            <li class="dropdown-header fw-bold">Campus Alerts</li>
-                            <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item small" href="#" onclick="app.navigateTo('notices')">📢 Mid-Term Exam schedule released</a></li>
-                            <li><a class="dropdown-item small" href="#" onclick="app.navigateTo('tasks')">📝 Database Assignment due Aug 30</a></li>
-                            <li><a class="dropdown-item small" href="#" onclick="app.navigateTo('resources')">💻 Lab 2 maintenance scheduled</a></li>
-                        </ul>
+                            <button class="btn btn-dark-surface rounded-circle position-relative"
+                                data-bs-toggle="dropdown">
+                                <i class="fas fa-bell"></i>
+                                <span
+                                    class="position-absolute top-0 start-100 translate-middle p-1 bg-danger border border-dark rounded-circle"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end shadow-md" style="width: 300px;">
+                                <li class="dropdown-header fw-bold">Campus Alerts</li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item small" href="#" onclick="app.navigateTo('notices')">📢
+                                        Mid-Term Exam schedule released</a></li>
+                                <li><a class="dropdown-item small" href="#" onclick="app.navigateTo('tasks')">📝
+                                        Database Assignment due Aug 30</a></li>
+                                <li><a class="dropdown-item small" href="#" onclick="app.navigateTo('resources')">💻 Lab
+                                        2 maintenance scheduled</a></li>
+                            </ul>
                     </div>
                 </div>
             </header>
@@ -179,7 +194,8 @@
                         <div class="col-lg-6">
                             <div class="card-custom">
                                 <div class="card-custom-header">
-                                    <h5 class="fw-bold mb-0"><i class="fas fa-chart-doughnut text-primary me-2"></i> Task Completion Overview</h5>
+                                    <h5 class="fw-bold mb-0"><i class="fas fa-chart-doughnut text-primary me-2"></i>
+                                        Task Completion Overview</h5>
                                 </div>
                                 <div class="card-custom-body" style="height: 280px; position: relative;">
                                     <canvas id="taskStatusChart"></canvas>
@@ -189,7 +205,8 @@
                         <div class="col-lg-6">
                             <div class="card-custom">
                                 <div class="card-custom-header">
-                                    <h5 class="fw-bold mb-0"><i class="fas fa-chart-bar text-success me-2"></i> Resource Utilization</h5>
+                                    <h5 class="fw-bold mb-0"><i class="fas fa-chart-bar text-success me-2"></i> Resource
+                                        Utilization</h5>
                                 </div>
                                 <div class="card-custom-body" style="height: 280px; position: relative;">
                                     <canvas id="resourceUtilChart"></canvas>
@@ -203,8 +220,10 @@
                         <div class="col-lg-7">
                             <div class="card-custom">
                                 <div class="card-custom-header">
-                                    <h5 class="fw-bold mb-0"><i class="fas fa-list text-primary me-2"></i> Priority Tasks</h5>
-                                    <button class="btn btn-outline-primary btn-sm" onclick="app.navigateTo('tasks')">View All Tasks</button>
+                                    <h5 class="fw-bold mb-0"><i class="fas fa-list text-primary me-2"></i> Priority
+                                        Tasks</h5>
+                                    <button class="btn btn-outline-primary btn-sm"
+                                        onclick="app.navigateTo('tasks')">View All Tasks</button>
                                 </div>
                                 <div class="card-custom-body">
                                     <div class="row" id="dashRecentTasksGrid"></div>
@@ -214,8 +233,10 @@
                         <div class="col-lg-5">
                             <div class="card-custom">
                                 <div class="card-custom-header">
-                                    <h5 class="fw-bold mb-0"><i class="fas fa-bullhorn text-warning me-2"></i> Recent Announcements</h5>
-                                    <button class="btn btn-outline-secondary btn-sm" onclick="app.navigateTo('notices')">Notice Board</button>
+                                    <h5 class="fw-bold mb-0"><i class="fas fa-bullhorn text-warning me-2"></i> Recent
+                                        Announcements</h5>
+                                    <button class="btn btn-outline-secondary btn-sm"
+                                        onclick="app.navigateTo('notices')">Notice Board</button>
                                 </div>
                                 <div class="card-custom-body">
                                     <div id="dashRecentNoticesList"></div>
@@ -230,9 +251,12 @@
                     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                         <div class="btn-group btn-group-sm" role="group">
                             <button class="btn btn-outline-primary active" onclick="app.renderTasks('all')">All</button>
-                            <button class="btn btn-outline-primary" onclick="app.renderTasks('pending')">Pending</button>
-                            <button class="btn btn-outline-primary" onclick="app.renderTasks('in-progress')">In Progress</button>
-                            <button class="btn btn-outline-primary" onclick="app.renderTasks('completed')">Completed</button>
+                            <button class="btn btn-outline-primary"
+                                onclick="app.renderTasks('pending')">Pending</button>
+                            <button class="btn btn-outline-primary" onclick="app.renderTasks('in-progress')">In
+                                Progress</button>
+                            <button class="btn btn-outline-primary"
+                                onclick="app.renderTasks('completed')">Completed</button>
                         </div>
 
                         <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#taskModal">
@@ -247,11 +271,16 @@
                 <div id="page-resources" class="page-section d-none">
                     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                         <div class="btn-group btn-group-sm" role="group">
-                            <button class="btn btn-outline-secondary active" onclick="app.renderResources('all')">All Resources</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderResources('Classroom')">Classrooms</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderResources('Computer Lab')">Computer Labs</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderResources('Science Lab')">Science Labs</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderResources('Seminar Hall')">Seminar Halls</button>
+                            <button class="btn btn-outline-secondary active" onclick="app.renderResources('all')">All
+                                Resources</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderResources('Classroom')">Classrooms</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderResources('Computer Lab')">Computer Labs</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderResources('Science Lab')">Science Labs</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderResources('Seminar Hall')">Seminar Halls</button>
                         </div>
                     </div>
 
@@ -260,20 +289,21 @@
                     <!-- Bookings Table -->
                     <div class="card-custom mt-4">
                         <div class="card-custom-header">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-calendar-check text-primary me-2"></i> Active Bookings</h5>
+                            <h5 class="fw-bold mb-0"><i class="fas fa-calendar-check text-primary me-2"></i> Active
+                                Bookings</h5>
                         </div>
                         <div class="card-custom-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>Resource</th>
-                                            <th>Booked By</th>
-                                            <th>Date &amp; Slot</th>
-                                            <th>Purpose</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
+                                        <thead>
+                                            <tr>
+                                                <th>Resource</th>
+                                                <th>Booked By</th>
+                                                <th>Date &amp; Slot</th>
+                                                <th>Purpose</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
                                     <tbody id="myBookingsTableBody"></tbody>
                                 </table>
                             </div>
@@ -285,11 +315,15 @@
                 <div id="page-notices" class="page-section d-none">
                     <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
                         <div class="btn-group btn-group-sm">
-                            <button class="btn btn-outline-secondary active" onclick="app.renderNotices('all')">All</button>
+                            <button class="btn btn-outline-secondary active"
+                                onclick="app.renderNotices('all')">All</button>
                             <button class="btn btn-outline-secondary" onclick="app.renderNotices('exam')">Exams</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderNotices('event')">Events</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderNotices('maintenance')">Maintenance</button>
-                            <button class="btn btn-outline-secondary" onclick="app.renderNotices('general')">General</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderNotices('event')">Events</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderNotices('maintenance')">Maintenance</button>
+                            <button class="btn btn-outline-secondary"
+                                onclick="app.renderNotices('general')">General</button>
                         </div>
 
                         <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#noticeModal">
@@ -304,22 +338,23 @@
                 <div id="page-students" class="page-section d-none">
                     <div class="card-custom">
                         <div class="card-custom-header">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-users text-primary me-2"></i> Enrolled Students Directory</h5>
+                            <h5 class="fw-bold mb-0"><i class="fas fa-users text-primary me-2"></i> Enrolled Students
+                                Directory</h5>
                         </div>
                         <div class="card-custom-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Student Name</th>
-                                            <th>Email</th>
-                                            <th>Department</th>
-                                            <th>Task Progress</th>
-                                            <th>Status</th>
-                                            <th>Action</th>
-                                        </tr>
-                                    </thead>
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Student Name</th>
+                                                <th>Email</th>
+                                                <th>Department</th>
+                                                <th>Task Progress</th>
+                                                <th>Status</th>
+                                                <th>Action</th>
+                                            </tr>
+                                        </thead>
                                     <tbody id="studentsTableBody"></tbody>
                                 </table>
                             </div>
@@ -331,17 +366,20 @@
                 <div id="page-assign-task" class="page-section d-none">
                     <div class="card-custom max-w-700 mx-auto">
                         <div class="card-custom-header">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-pen-nib text-primary me-2"></i> Create &amp; Assign Coursework Task</h5>
+                            <h5 class="fw-bold mb-0"><i class="fas fa-pen-nib text-primary me-2"></i> Create &amp;
+                                Assign Coursework Task</h5>
                         </div>
                         <div class="card-custom-body">
                             <form onsubmit="app.createTask(event)">
                                 <div class="mb-3">
                                     <label class="form-label fw-bold small">TASK TITLE</label>
-                                    <input type="text" id="taskTitle" class="form-control" placeholder="e.g. Database ER Diagram Assignment" required>
+                                    <input type="text" id="taskTitle" class="form-control"
+                                        placeholder="e.g. Database ER Diagram Assignment" required>
                                 </div>
                                 <div class="mb-3">
                                     <label class="form-label fw-bold small">DESCRIPTION</label>
-                                    <textarea id="taskDesc" class="form-control" rows="3" placeholder="Provide detailed instructions..." required></textarea>
+                                    <textarea id="taskDesc" class="form-control" rows="3"
+                                        placeholder="Provide detailed instructions..." required></textarea>
                                 </div>
                                 <div class="row g-3 mb-3">
                                     <div class="col-md-6">
@@ -392,15 +430,15 @@
                         <div class="card-custom-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>User</th>
-                                            <th>Role</th>
-                                            <th>Department</th>
-                                            <th>Status</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
+                                        <thead>
+                                            <tr>
+                                                <th>User</th>
+                                                <th>Role</th>
+                                                <th>Department</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
                                     <tbody id="usersTableBody"></tbody>
                                 </table>
                             </div>
@@ -412,20 +450,21 @@
                 <div id="page-logs" class="page-section d-none">
                     <div class="card-custom">
                         <div class="card-custom-header">
-                            <h5 class="fw-bold mb-0"><i class="fas fa-history text-primary me-2"></i> System Activity Audit Logs</h5>
+                            <h5 class="fw-bold mb-0"><i class="fas fa-history text-primary me-2"></i> System Activity
+                                Audit Logs</h5>
                         </div>
                         <div class="card-custom-body p-0">
                             <div class="table-responsive">
                                 <table class="table table-hover align-middle mb-0">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Timestamp</th>
-                                            <th>User</th>
-                                            <th>Action Event</th>
-                                            <th>Module</th>
-                                        </tr>
-                                    </thead>
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Timestamp</th>
+                                                <th>User</th>
+                                                <th>Action Event</th>
+                                                <th>Module</th>
+                                            </tr>
+                                        </thead>
                                     <tbody id="activityLogsTableBody"></tbody>
                                 </table>
                             </div>
@@ -438,7 +477,8 @@
                     <div class="row justify-content-center">
                         <div class="col-md-8 col-lg-6">
                             <div class="card-custom text-center p-4 mb-4">
-                                <div class="avatar-circle mx-auto mb-3" id="profAvatarCircle" style="width: 70px; height: 70px; font-size: 1.8rem;">U</div>
+                                <div class="avatar-circle mx-auto mb-3" id="profAvatarCircle"
+                                    style="width: 70px; height: 70px; font-size: 1.8rem;">U</div>
                                 <h4 class="fw-bold mb-1" id="profTitleName">User Name</h4>
                                 <span class="badge bg-primary" id="profTitleRole">STUDENT</span>
                             </div>
@@ -463,7 +503,8 @@
                                         </div>
                                         <div class="mb-4">
                                             <label class="form-label small fw-bold">PHONE NUMBER</label>
-                                            <input type="text" id="profPhone" class="form-control" placeholder="+91 98765 43210">
+                                            <input type="text" id="profPhone" class="form-control"
+                                                placeholder="+91 98765 43210">
                                         </div>
                                         <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">
                                             <i class="fas fa-save me-1"></i> Update Profile
@@ -485,7 +526,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-header-title fw-bold"><i class="fas fa-tasks text-primary me-2"></i> Create Task</h5>
+                    <h5 class="modal-header-title fw-bold"><i class="fas fa-tasks text-primary me-2"></i> Create Task
+                    </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form onsubmit="app.createTask(event)">
@@ -496,7 +538,8 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold">DESCRIPTION</label>
-                            <textarea id="taskDesc" class="form-control" rows="2" placeholder="Description..." required></textarea>
+                            <textarea id="taskDesc" class="form-control" rows="2" placeholder="Description..."
+                                required></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold">ASSIGN TO</label>
@@ -531,7 +574,8 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-header-title fw-bold"><i class="fas fa-calendar-plus text-primary me-2"></i> Book Resource</h5>
+                    <h5 class="modal-header-title fw-bold"><i class="fas fa-calendar-plus text-primary me-2"></i> Book
+                        Resource</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form onsubmit="app.handleBookingSubmit(event)">
@@ -555,7 +599,8 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold">PURPOSE / SUBJECT</label>
-                            <input type="text" id="bookingPurpose" class="form-control" placeholder="e.g. Lab Experiment Session" required>
+                            <input type="text" id="bookingPurpose" class="form-control"
+                                placeholder="e.g. Lab Experiment Session" required>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -572,14 +617,16 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-header-title fw-bold"><i class="fas fa-bullhorn text-warning me-2"></i> Post Notice</h5>
+                    <h5 class="modal-header-title fw-bold"><i class="fas fa-bullhorn text-warning me-2"></i> Post Notice
+                    </h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form onsubmit="app.createNotice(event)">
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label small fw-bold">TITLE</label>
-                            <input type="text" id="noticeTitle" class="form-control" placeholder="Announcement title" required>
+                            <input type="text" id="noticeTitle" class="form-control" placeholder="Announcement title"
+                                required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold">CATEGORY</label>
@@ -593,11 +640,13 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold">CONTENT</label>
-                            <textarea id="noticeContent" class="form-control" rows="3" placeholder="Announcement details..." required></textarea>
+                            <textarea id="noticeContent" class="form-control" rows="3"
+                                placeholder="Announcement details..." required></textarea>
                         </div>
                         <div class="form-check">
                             <input type="checkbox" id="noticePinned" class="form-check-input">
-                            <label class="form-check-label small fw-bold" for="noticePinned">Pin Announcement to Top</label>
+                            <label class="form-check-label small fw-bold" for="noticePinned">Pin Announcement to
+                                Top</label>
                         </div>
                     </div>
                     <div class="modal-footer">
@@ -614,18 +663,21 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h5 class="modal-header-title fw-bold"><i class="fas fa-user-plus text-primary me-2"></i> Add New User Account</h5>
+                    <h5 class="modal-header-title fw-bold"><i class="fas fa-user-plus text-primary me-2"></i> Add New
+                        User Account</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <form onsubmit="app.createUser(event)">
                     <div class="modal-body">
                         <div class="mb-3">
                             <label class="form-label small fw-bold">FULL NAME</label>
-                            <input type="text" id="newUserName" class="form-control" placeholder="e.g. Alex Morgan" required>
+                            <input type="text" id="newUserName" class="form-control" placeholder="e.g. Alex Morgan"
+                                required>
                         </div>
                         <div class="mb-3">
                             <label class="form-label small fw-bold">EMAIL ADDRESS</label>
-                            <input type="email" id="newUserEmail" class="form-control" placeholder="alex@college.edu" required>
+                            <input type="email" id="newUserEmail" class="form-control" placeholder="alex@college.edu"
+                                required>
                         </div>
                         <div class="row g-2 mb-3">
                             <div class="col-6">
@@ -653,12 +705,13 @@
 
     <!-- Toast Feedback Container -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3">
-        <div id="liveToast" class="toast align-items-center shadow-lg border-0" role="alert" aria-live="assertive" aria-atomic="true">
+        <div id="liveToast" class="toast align-items-center shadow-lg border-0" role="alert" aria-live="assertive"
+            aria-atomic="true">
             <div class="d-flex">
                 <div class="toast-body d-flex align-items-center">
                     <i id="toastIcon" class="fas fa-info-circle text-info me-2 fs-5"></i>
                     <div>
-                        <strong id="toastTitle" class="d-block text-dark">Notification</strong>
+                        <strong id="toastTitle" class="d-block">Notification</strong>
                         <span id="toastBody" class="small text-secondary">Action completed successfully.</span>
                     </div>
                 </div>
@@ -677,4 +730,5 @@
     <script src="js/notices.js"></script>
     <script src="js/admin.js"></script>
 </body>
+
 </html>

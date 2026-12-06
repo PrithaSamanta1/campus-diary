@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,7 +9,9 @@
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <!-- Bootstrap 5.3.3 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,6 +20,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
     <!-- Site Navbar -->
@@ -45,45 +49,71 @@
                 <p class="text-muted small">Register for the Smart Campus System</p>
             </div>
 
-            <form onsubmit="app.handleRegisterSubmit(event)">
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">FULL NAME</label>
-                    <input type="text" id="regName" class="form-control" placeholder="e.g. Alex Morgan" required>
-                </div>
+                <div id="registerAlert" class="d-none" role="alert"></div>
 
-                <div class="mb-3">
-                    <label class="form-label small fw-bold">EMAIL ADDRESS</label>
-                    <input type="email" id="regEmail" class="form-control" placeholder="alex@college.edu" required>
-                </div>
-
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <label class="form-label small fw-bold">ROLE</label>
-                        <select id="regRole" class="form-select">
-                            <option value="student">Student</option>
-                            <option value="teacher">Teacher</option>
-                            <option value="admin">Admin</option>
-                        </select>
+                <form id="registerForm" onsubmit="app.handleRegisterSubmit(event)" novalidate>
+                    <div class="mb-3">
+                        <label for="regName" class="form-label small fw-bold">FULL NAME</label>
+                        <input type="text" id="regName" class="form-control" placeholder="e.g. Alex Morgan"
+                            minlength="2" required>
                     </div>
-                    <div class="col-6">
-                        <label class="form-label small fw-bold">DEPARTMENT</label>
-                        <input type="text" id="regDept" class="form-control" placeholder="Computer Science" required>
+
+                    <div class="mb-3">
+                        <label for="regEmail" class="form-label small fw-bold">EMAIL ADDRESS</label>
+                        <input type="email" id="regEmail" class="form-control" placeholder="alex@college.edu" required>
                     </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label for="regRole" class="form-label small fw-bold">ROLE</label>
+                            <select id="regRole" class="form-select">
+                                <option value="student">Student</option>
+                                <option value="teacher">Teacher</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label for="regDept" class="form-label small fw-bold">DEPARTMENT</label>
+                            <input type="text" id="regDept" class="form-control" placeholder="Computer Science"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="regPassword" class="form-label small fw-bold">CREATE PASSWORD</label>
+                        <div class="input-group">
+                            <input type="password" id="regPassword" class="form-control"
+                                placeholder="Minimum 6 characters" minlength="6" required>
+                            <button type="button" class="btn password-toggle-btn"
+                                onclick="app.togglePasswordVisibility('regPassword', this)"
+                                aria-label="Toggle password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="regConfirmPassword" class="form-label small fw-bold">CONFIRM PASSWORD</label>
+                        <div class="input-group">
+                            <input type="password" id="regConfirmPassword" class="form-control"
+                                placeholder="Re-enter your password" minlength="6" required>
+                            <button type="button" class="btn password-toggle-btn"
+                                onclick="app.togglePasswordVisibility('regConfirmPassword', this)"
+                                aria-label="Toggle confirm password visibility">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2.5 fw-bold mb-3">
+                        <i class="fas fa-user-plus me-2"></i> Register Account
+                    </button>
+                </form>
+
+                <div class="text-center pt-3 border-top">
+                    <p class="small text-muted mb-0">Already registered? <a href="login.html"
+                            class="fw-bold text-primary text-decoration-none">Sign In here</a></p>
                 </div>
-
-                <div class="mb-4">
-                    <label class="form-label small fw-bold">CREATE PASSWORD</label>
-                    <input type="password" class="form-control" placeholder="••••••••" required>
-                </div>
-
-                <button type="submit" class="btn btn-primary w-100 py-2.5 fw-bold mb-3">
-                    <i class="fas fa-user-plus me-2"></i> Register Account
-                </button>
-            </form>
-
-            <div class="text-center pt-3 border-top">
-                <p class="small text-muted mb-0">Already registered? <a href="login.html" class="fw-bold text-primary text-decoration-none">Sign In here</a></p>
-            </div>
         </div>
     </div>
 
@@ -93,4 +123,5 @@
     <script src="js/app.js"></script>
     <script src="js/auth.js"></script>
 </body>
+
 </html>

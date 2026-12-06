@@ -2,7 +2,7 @@
    CAMPUS DIARY - USER DIRECTORY, AUDIT LOGS & ADMIN MODULE
    ========================================================================== */
 
-CampusDiaryApp.prototype.renderStudents = function() {
+CampusDiaryApp.prototype.renderStudents = function () {
     const tbody = document.getElementById('studentsTableBody');
     if (!tbody) return;
 
@@ -33,13 +33,13 @@ CampusDiaryApp.prototype.renderStudents = function() {
     }).join('');
 };
 
-CampusDiaryApp.prototype.quickAssignTaskToStudent = function(studentName) {
+CampusDiaryApp.prototype.quickAssignTaskToStudent = function (studentName) {
     this.navigateTo('assign-task');
     const select = document.getElementById('assignTaskStudentSelect');
     if (select) select.value = studentName;
 };
 
-CampusDiaryApp.prototype.renderUsers = function() {
+CampusDiaryApp.prototype.renderUsers = function () {
     const tbody = document.getElementById('usersTableBody');
     if (!tbody) return;
 
@@ -65,7 +65,7 @@ CampusDiaryApp.prototype.renderUsers = function() {
     </tr>`).join('');
 };
 
-CampusDiaryApp.prototype.createUser = function(e) {
+CampusDiaryApp.prototype.createUser = function (e) {
     e.preventDefault();
     const name = document.getElementById('newUserName').value.trim();
     const email = document.getElementById('newUserEmail').value.trim();
@@ -76,6 +76,7 @@ CampusDiaryApp.prototype.createUser = function(e) {
         id: 'usr-' + Date.now(),
         name,
         email,
+        passwordHash: hashPassword('password123'),
         role,
         department: department || 'General',
         phone: '+91 98000 00000',
@@ -95,10 +96,10 @@ CampusDiaryApp.prototype.createUser = function(e) {
     if (modal) modal.hide();
     e.target.reset();
 
-    this.showToast('User Created', `User account for ${name} added.`, 'success');
+    this.showToast('User Created', `User account for ${name} added (default password: password123).`, 'success');
 };
 
-CampusDiaryApp.prototype.deleteUser = function(userId) {
+CampusDiaryApp.prototype.deleteUser = function (userId) {
     if (confirm('Delete this user account permanently?')) {
         const user = this.users.find(u => u.id === userId);
         this.users = this.users.filter(u => u.id !== userId);
@@ -111,7 +112,7 @@ CampusDiaryApp.prototype.deleteUser = function(userId) {
     }
 };
 
-CampusDiaryApp.prototype.renderActivityLogs = function() {
+CampusDiaryApp.prototype.renderActivityLogs = function () {
     const tbody = document.getElementById('activityLogsTableBody');
     if (!tbody) return;
 
@@ -125,7 +126,7 @@ CampusDiaryApp.prototype.renderActivityLogs = function() {
     </tr>`).join('');
 };
 
-CampusDiaryApp.prototype.populateStudentDropdowns = function() {
+CampusDiaryApp.prototype.populateStudentDropdowns = function () {
     const studentSelects = [
         document.getElementById('taskAssignee'),
         document.getElementById('assignTaskStudentSelect')
@@ -140,7 +141,7 @@ CampusDiaryApp.prototype.populateStudentDropdowns = function() {
     });
 };
 
-CampusDiaryApp.prototype.populateProfile = function() {
+CampusDiaryApp.prototype.populateProfile = function () {
     if (!this.currentUser) return;
     document.getElementById('profName').value = this.currentUser.name;
     document.getElementById('profEmail').value = this.currentUser.email;
@@ -151,7 +152,7 @@ CampusDiaryApp.prototype.populateProfile = function() {
     document.getElementById('profTitleRole').textContent = this.currentUser.role.toUpperCase();
 };
 
-CampusDiaryApp.prototype.updateProfile = function(e) {
+CampusDiaryApp.prototype.updateProfile = function (e) {
     e.preventDefault();
     if (!this.currentUser) return;
 
@@ -163,7 +164,7 @@ CampusDiaryApp.prototype.updateProfile = function(e) {
 
     const idx = this.users.findIndex(u => u.id === this.currentUser.id);
     if (idx !== -1) {
-        this.users[idx] = this.currentUser;
+        this.users[idx] = { ...this.users[idx], ...this.currentUser };
     }
 
     this.saveState();
